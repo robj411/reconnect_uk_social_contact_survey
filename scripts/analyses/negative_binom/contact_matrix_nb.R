@@ -41,7 +41,9 @@ if(!file.exists('results')){dir.create('results')}
 
 calc_matrices <- c(F, F, F)
 
-if(calc_matrices[1]){
+file_save_path = here::here('results',survey,'neg_bin','nb_age_group.rds')
+
+if(calc_matrices[1] | !file.exists(file_save_path)){
   nb_age_group <- nb_matrix_fit(
     participant_data = part,
     contact_data = contacts,
@@ -54,7 +56,7 @@ if(calc_matrices[1]){
     locations = c("Total", "Home", "Work", "School", "Other")
   )
 }else{
-  nb_age_group <- readRDS(here::here('results',survey,'neg_bin','nb_age_group.rds'))
+  nb_age_group <- readRDS(file_save_path)
 }
 
 cat('\nAge done, n bootstraps = ', n_distinct(nb_age_group[[1]]$bs_index), '\n', sep = '')
@@ -100,7 +102,9 @@ plot_and_save_mu_matrix(nb_age_group,
 ### ETHNICITY ####
 ##################
 
-if(calc_matrices[2]){
+eth_file_save_path = here::here('results',survey,'neg_bin','nb_ethnicity.rds')
+
+if(calc_matrices[2] | !file.exists(eth_file_save_path)){
   nb_ethnicity <- nb_matrix_fit(
     participant_data = part,
     contact_data = contacts,
@@ -116,7 +120,7 @@ if(calc_matrices[2]){
     impute_vars = c('p_ethnicity')
   )
 }else{
-  nb_ethnicity <- readRDS(here::here('results',survey,'neg_bin','nb_ethnicity.rds'))  
+  nb_ethnicity <- readRDS(eth_file_save_path)  
 }
 
 cat('\nEthnicity done, n bootstraps = ', n_distinct(nb_ethnicity[[1]]$bs_index), '\n', sep = '')
@@ -177,7 +181,9 @@ plot_and_save_mu_matrix(nb_ethnicity,
 #### SES ####
 #############
 
-if(calc_matrices[3]){
+ses_file_save_path = here::here('results',survey,'neg_bin','nb_sec_input.rds')
+
+if(calc_matrices[3] | !file.exists(ses_file_save_path)){
   nb_sec_input <- nb_matrix_fit(
     participant_data = part,
     contact_data = contacts,
@@ -194,7 +200,7 @@ if(calc_matrices[3]){
     impute_vars = c('p_sec_input')
   )
 }else{
-  nb_sec_input <- readRDS(here::here('results',survey,'neg_bin','nb_sec_input.rds'))  
+  nb_sec_input <- readRDS(ses_file_save_path)  
 }
 
 cat('\nNS-SEC done, n bootstraps = ', n_distinct(nb_sec_input[[1]]$bs_index), '\n', sep = '')
