@@ -12,6 +12,14 @@ age_labels <- c(paste0(c(0, age_vals[1:length(age_vals)-1]), '-', c(age_vals-1))
 
 library(here)
 
+# prepare folders for output
+survey <- "reconnect"
+for (g in c("age_group", "ethnicity", "sec_input"))
+  for (v in c("mu", "k"))
+    for (u in c("contacts", "uncertainty"))
+      dir.create(here::here("results", survey, "neg_bin", g, v, u),
+                 recursive = TRUE, showWarnings = FALSE)
+
 ## install appropriate packages ##
 source(here::here('scripts','analyses','install_packages.R'))
 source(here::here('scripts','analyses','colors.R'))
